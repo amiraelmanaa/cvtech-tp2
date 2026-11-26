@@ -1,0 +1,11 @@
+<ul class="list-group">
+  <!-- track cv.id : Angular ne recrée que les éléments modifiés.
+       $odd / $even : booléens fournis par @for (couleurs alternées). -->
+  @for (cv of cvs(); track cv.id; let odd = $odd; let even = $even) {
+    <li class="list-group-item" [class.row-even]="even" [class.row-odd]="odd">
+      <app-cv-card [cv]="cv" />
+    </li>
+  } @empty {
+    <li class="list-group-item text-muted">Aucun CV à afficher.</li>
+  }
+</ul>
